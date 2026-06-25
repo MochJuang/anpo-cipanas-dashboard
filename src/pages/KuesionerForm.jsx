@@ -6,12 +6,11 @@ export default function KuesionerForm() {
   return (
     <div className="p-6 md:p-8">
       {/* Content Canvas */}
-      <div className="p-8 flex-1">
       <div className="max-w-5xl mx-auto">
       <div className="flex justify-between items-end mb-8">
       <div>
-      <h1 className="font-h1 text-h1 text-on-surface mb-2">Tambah Kuesioner</h1>
-      <p className="text-on-surface-variant font-body-md">Silakan isi formulir di bawah ini untuk membuat kuesioner baru bagi pengunjung Istana Kepresidenan Cipanas.</p>
+      <h1 className="text-[22px] font-bold text-[#1A1A1A] leading-tight mb-2">Tambah Kuesioner</h1>
+      <p className="text-[13px] text-[#6B7280]">Silakan isi formulir di bawah ini untuk membuat kuesioner baru bagi pengunjung Istana Kepresidenan Cipanas.</p>
       </div>
       <a className="flex items-center gap-2 text-primary font-bold hover:underline mb-2" href="#">
       <span className="material-symbols-outlined">arrow_back</span>
@@ -114,8 +113,7 @@ export default function KuesionerForm() {
       </div>
       </form>
       </div>
-      </div>
-      {/* Footer */}
+            {/* Footer */}
     </div>
   );
 }

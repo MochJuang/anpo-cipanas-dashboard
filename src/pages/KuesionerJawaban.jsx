@@ -9,8 +9,8 @@ export default function KuesionerJawaban() {
       {/* Header & Actions */}
       <div className="flex flex-col md:flex-row md:items-center justify-between mb-8 gap-4 mt-6">
       <div>
-      <h1 className="font-h2 text-h2 font-semibold text-on-surface mb-1">Daftar Jawaban Kuesioner</h1>
-      <p className="font-body-sm text-body-sm text-on-surface-variant">Kelola dan pantau hasil kuesioner dari pengunjung Istana.</p>
+      <h1 className="text-[22px] font-bold text-[#1A1A1A] leading-tight mb-1">Daftar Jawaban Kuesioner</h1>
+      <p className="text-[13px] text-[#6B7280]">Kelola dan pantau hasil kuesioner dari pengunjung Istana.</p>
       </div>
       <div className="flex flex-wrap items-center gap-3">
       <div className="relative">
@@ -43,10 +43,10 @@ export default function KuesionerJawaban() {
       </thead>
       <tbody className="divide-y divide-[#E5E7EB]">
       {/* Row 1 */}
-      <tr className="hover:bg-surface-container-lowest transition-colors group">
+      <tr className="hover:bg-[#FAFAFA] transition-colors">
       <td className="py-4 px-6 align-top">
       <div className="font-body-md text-body-md font-semibold text-on-surface">SMA Negeri 1 Cianjur</div>
-      <div className="font-body-sm text-body-sm text-on-surface-variant mt-1">PJ: Budi Santoso</div>
+      <div className="text-[13px] text-[#6B7280] mt-1">PJ: Budi Santoso</div>
       </td>
       <td className="py-4 px-6 align-top font-body-sm text-body-sm text-on-surface">Ahmad Hidayat</td>
       <td className="py-4 px-6 align-top">
@@ -59,7 +59,7 @@ export default function KuesionerJawaban() {
       </div>
       <div className="font-body-sm text-body-sm italic text-on-surface-variant line-clamp-2">"Pemandu sangat ramah dan informatif."</div>
       </td>
-      <td className="py-4 px-6 align-top font-body-sm text-body-sm text-on-surface-variant">12 Okt 2023</td>
+      <td className="py-4 px-6 align-top text-[13px] text-[#6B7280]">12 Okt 2023</td>
       <td className="py-4 px-6 align-top text-center">
       <button className="text-on-surface-variant hover:text-error transition-colors p-2 rounded-full hover:bg-error-container/20">
       <span className="material-symbols-outlined text-[20px]" data-icon="delete">delete</span>
@@ -67,10 +67,10 @@ export default function KuesionerJawaban() {
       </td>
       </tr>
       {/* Row 2 */}
-      <tr className="hover:bg-surface-container-lowest transition-colors group">
+      <tr className="hover:bg-[#FAFAFA] transition-colors">
       <td className="py-4 px-6 align-top">
       <div className="font-body-md text-body-md font-semibold text-on-surface">Dinas Pariwisata Jabar</div>
-      <div className="font-body-sm text-body-sm text-on-surface-variant mt-1">PJ: Rini Wulandari</div>
+      <div className="text-[13px] text-[#6B7280] mt-1">PJ: Rini Wulandari</div>
       </td>
       <td className="py-4 px-6 align-top font-body-sm text-body-sm text-on-surface">Siti Nurhaliza</td>
       <td className="py-4 px-6 align-top">
@@ -83,7 +83,7 @@ export default function KuesionerJawaban() {
       </div>
       <div className="font-body-sm text-body-sm italic text-on-surface-variant line-clamp-2">"Toilet pria di sayap kiri airnya kecil."</div>
       </td>
-      <td className="py-4 px-6 align-top font-body-sm text-body-sm text-on-surface-variant">11 Okt 2023</td>
+      <td className="py-4 px-6 align-top text-[13px] text-[#6B7280]">11 Okt 2023</td>
       <td className="py-4 px-6 align-top text-center">
       <button className="text-on-surface-variant hover:text-error transition-colors p-2 rounded-full hover:bg-error-container/20">
       <span className="material-symbols-outlined text-[20px]" data-icon="delete">delete</span>
@@ -91,10 +91,10 @@ export default function KuesionerJawaban() {
       </td>
       </tr>
       {/* Row 3 */}
-      <tr className="hover:bg-surface-container-lowest transition-colors group">
+      <tr className="hover:bg-[#FAFAFA] transition-colors">
       <td className="py-4 px-6 align-top">
       <div className="font-body-md text-body-md font-semibold text-on-surface">Keluarga Besar Bpk. Handoko</div>
-      <div className="font-body-sm text-body-sm text-on-surface-variant mt-1">PJ: Hendra Handoko</div>
+      <div className="text-[13px] text-[#6B7280] mt-1">PJ: Hendra Handoko</div>
       </td>
       <td className="py-4 px-6 align-top font-body-sm text-body-sm text-on-surface">Ahmad Hidayat</td>
       <td className="py-4 px-6 align-top">
@@ -107,7 +107,7 @@ export default function KuesionerJawaban() {
       </div>
       <div className="font-body-sm text-body-sm italic text-on-surface-variant line-clamp-2">"Sangat berkesan, taman terawat dengan baik."</div>
       </td>
-      <td className="py-4 px-6 align-top font-body-sm text-body-sm text-on-surface-variant">10 Okt 2023</td>
+      <td className="py-4 px-6 align-top text-[13px] text-[#6B7280]">10 Okt 2023</td>
       <td className="py-4 px-6 align-top text-center">
       <button className="text-on-surface-variant hover:text-error transition-colors p-2 rounded-full hover:bg-error-container/20">
       <span className="material-symbols-outlined text-[20px]" data-icon="delete">delete</span>
@@ -119,7 +119,7 @@ export default function KuesionerJawaban() {
       </div>
       {/* Pagination */}
       <div className="py-4 px-6 border-t border-[#E5E7EB] flex items-center justify-between bg-white">
-      <span className="font-body-sm text-body-sm text-on-surface-variant">Menampilkan 1-3 dari 128 data</span>
+      <span className="text-[13px] text-[#6B7280]">Menampilkan 1-3 dari 128 data</span>
       <div className="flex items-center gap-1">
       <button className="w-8 h-8 flex items-center justify-center rounded text-on-surface-variant hover:bg-surface-container-highest transition-colors disabled:opacity-50" disabled="">
       <span className="material-symbols-outlined text-[18px]" data-icon="chevron_left">chevron_left</span>

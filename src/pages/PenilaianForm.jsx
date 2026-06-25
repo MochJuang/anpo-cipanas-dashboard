@@ -6,12 +6,10 @@ export default function PenilaianForm() {
   return (
     <div className="p-6 md:p-8">
       {/* Main Content Canvas */}
-      <main className="ml-[240px] pt-16 min-h-screen flex flex-col">
-      <div className="flex-1 p-8 max-w-5xl mx-auto w-full">
       {/* Page Header Section */}
       <div className="mb-8">
-      <h2 className="font-h2 text-h2 text-on-surface mb-2">Tambah Penilaian</h2>
-      <p className="text-on-surface-variant font-body-md max-w-2xl">
+      <h2 className="text-[22px] font-bold text-[#1A1A1A] leading-tight mb-2">Tambah Penilaian</h2>
+      <p className="text-[13px] text-[#6B7280] max-w-2xl">
                           Silakan lengkapi formulir di bawah ini untuk menambahkan data penilaian pengunjung baru. Data ini akan digunakan untuk laporan kepuasan publik tahunan Istana Kepresidenan Cipanas.
                       </p>
       </div>
@@ -108,9 +106,7 @@ export default function PenilaianForm() {
       <p className="text-[10px] text-outline-variant">Sesuai standar ISO 27001</p>
       </div>
       </div>
-      </div>
-      {/* Footer Shell */}
-      </main>
-    </div>
+            {/* Footer Shell */}
+          </div>
   );
 }

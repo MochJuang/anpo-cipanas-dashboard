@@ -1,194 +1,206 @@
 import { useNavigate } from 'react-router-dom';
 
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun'];
+const BARS   = [85, 90, 88, 95, 92, 98];
+
+const REVIEWS = [
+  { date: '12 Jun 2024', name: 'Ahmad R.',       score: 5, comment: 'Penjelasan sangat detail dan berwawasan luas tentang sejarah Istana Cipanas. Sangat ramah.' },
+  { date: '10 Jun 2024', name: 'Siti Aminah',    score: 4, comment: 'Tur berjalan lancar, namun suara agak kurang terdengar saat di area luar yang ramai.' },
+  { date: '08 Jun 2024', name: 'Keluarga Wijaya',score: 5, comment: 'Luar biasa! Anak-anak sangat menikmati cerita sejarah yang dibawakan dengan menarik.' },
+  { date: '05 Jun 2024', name: 'Budi P.',        score: 5, comment: 'Sangat profesional dan tepat waktu. Pengetahuan sejarahnya sangat mengesankan.' },
+];
+
+function Stars({ score }) {
+  return (
+    <div className="flex gap-0.5">
+      {[1,2,3,4,5].map((i) => (
+        <span
+          key={i}
+          className={`material-symbols-outlined fill text-[15px] ${i <= score ? 'text-[#C9A84C]' : 'text-[#E5E7EB]'}`}
+        >
+          star
+        </span>
+      ))}
+    </div>
+  );
+}
+
 export default function PemanduDetail() {
   const navigate = useNavigate();
 
   return (
     <div className="p-6 md:p-8">
-      <div className="flex items-center gap-2 mb-8 text-on-surface-variant font-body-sm text-body-sm">
-      <a className="hover:text-primary transition-colors" href="#">Dashboard</a>
-      <span className="material-symbols-outlined text-[16px]">chevron_right</span>
-      <a className="hover:text-primary transition-colors" href="#">Pemandu</a>
-      <span className="material-symbols-outlined text-[16px]">chevron_right</span>
-      <span className="text-on-surface font-medium">Detail Pemandu</span>
-      </div>
-      {/* Content Grid */}
-      <div className="flex flex-col lg:flex-row gap-6">
-      {/* Left Column: Profile Card (28%) */}
-      <div className="w-full lg:w-[28%] flex flex-col gap-6">
-      <div className="glass-card rounded-xl p-6 bg-surface flex flex-col items-center text-center relative overflow-hidden">
-      {/* Decorative top accent */}
-      <div className="absolute top-0 left-0 w-full h-1 bg-primary-container"></div>
-      <div className="relative mb-4 mt-2">
-      <img alt="Pemandu Profile" className="w-32 h-32 rounded-full object-cover border-4 border-surface shadow-md" data-alt="A highly detailed professional portrait photograph of an experienced tour guide in formal, traditional Indonesian institutional attire. The subject stands against a soft, classical background reminiscent of a presidential palace with subtle gold and warm white tones. The lighting is distinguished and authoritative, yet warm and inviting, fitting a 'Pemandu Terbaik' (Best Guide) status." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCypmEHFhUOhBEqHO7aHnmwaF4VD_FamYhzd4IFmkgWPosP4vxrFjJGyblwuqtx1CjxYLl8gerAZDwN9Bj9JQcCQRQHCQrsv3aYwRpHgnoKnY0TYhaMb7q6XZQ_xg1shWDEbU8lOjauU4mNNfFVCIRIizrDj2MZ-bT1mbzngbMMwfilaqZ98WSgQyTZJVcK8yi86NQ2qYBYO1CoahNP-5fEoa84TIE2ZF-ZJM97LWgESkg0mNn5uv8kgIBdgfCNhBn44uR5tzucrG4"/>
-      <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 bg-primary-container text-on-primary px-3 py-1 rounded-full flex items-center gap-1 shadow-sm whitespace-nowrap">
-      <span className="material-symbols-outlined text-[14px]" data-weight="fill" style={{fontVariationSettings: "'FILL' 1"}}>workspace_premium</span>
-      <span className="font-label-sm text-[10px] font-bold tracking-wider uppercase">Pemandu Terbaik</span>
-      </div>
-      </div>
-      <h2 className="font-h2 text-[24px] text-on-surface mt-2 mb-1">Budi Santoso</h2>
-      <p className="font-body-sm text-on-surface-variant mb-6">Senior Guide - Cipanas Palace</p>
-      <div className="w-full border-t border-outline-variant pt-4 flex flex-col gap-3">
-      <div className="flex justify-between items-center py-2">
-      <span className="text-on-surface-variant font-body-sm text-body-sm flex items-center gap-2">
-      <span className="material-symbols-outlined text-[18px]">star</span> Rata-rata
-                                      </span>
-      <span className="font-label-md text-label-md text-on-surface">4.9 / 5.0</span>
-      </div>
-      <div className="flex justify-between items-center py-2 border-t border-outline-variant/30">
-      <span className="text-on-surface-variant font-body-sm text-body-sm flex items-center gap-2">
-      <span className="material-symbols-outlined text-[18px]">groups</span> Total Tur
-                                      </span>
-      <span className="font-label-md text-label-md text-on-surface">1,245</span>
-      </div>
-      <div className="flex justify-between items-center py-2 border-t border-outline-variant/30">
-      <span className="text-on-surface-variant font-body-sm text-body-sm flex items-center gap-2">
-      <span className="material-symbols-outlined text-[18px]">reviews</span> Ulasan
-                                      </span>
-      <span className="font-label-md text-label-md text-on-surface">892</span>
-      </div>
-      <div className="flex justify-between items-center py-2 border-t border-outline-variant/30">
-      <span className="text-on-surface-variant font-body-sm text-body-sm flex items-center gap-2">
-      <span className="material-symbols-outlined text-[18px]">calendar_today</span> Bergabung
-                                      </span>
-      <span className="font-label-md text-label-md text-on-surface">Okt 2018</span>
-      </div>
-      </div>
-      </div>
-      </div>
-      {/* Right Column: Data (72%) */}
-      <div className="w-full lg:w-[72%] flex flex-col gap-6">
-      {/* Chart Section */}
-      <div className="glass-card rounded-xl p-6 bg-surface">
-      <div className="flex justify-between items-center mb-6 border-b border-outline-variant pb-4">
-      <h3 className="font-h3 text-[20px] text-on-surface">Tren Penilaian (6 Bulan Terakhir)</h3>
-      <button className="text-primary font-label-md hover:bg-surface-container p-2 rounded flex items-center gap-1 transition-colors">
-      <span className="material-symbols-outlined text-[18px]">download</span> Export
-                                  </button>
-      </div>
-      {/* Simulated Bar Chart */}
-      <div className="h-64 flex items-end justify-between gap-4 pt-4 px-2">
-      {/* Bars */}
-      <div className="flex flex-col items-center flex-1 gap-2 group">
-      <div className="w-full bg-primary-container/20 rounded-t-md relative h-full flex items-end">
-      <div className="w-full bg-primary-container rounded-t-md transition-all duration-500 ease-in-out group-hover:bg-primary" style={{height: "85%"}}></div>
-      </div>
-      <span className="font-label-sm text-on-surface-variant">Jan</span>
-      </div>
-      <div className="flex flex-col items-center flex-1 gap-2 group">
-      <div className="w-full bg-primary-container/20 rounded-t-md relative h-full flex items-end">
-      <div className="w-full bg-primary-container rounded-t-md transition-all duration-500 ease-in-out group-hover:bg-primary" style={{height: "90%"}}></div>
-      </div>
-      <span className="font-label-sm text-on-surface-variant">Feb</span>
-      </div>
-      <div className="flex flex-col items-center flex-1 gap-2 group">
-      <div className="w-full bg-primary-container/20 rounded-t-md relative h-full flex items-end">
-      <div className="w-full bg-primary-container rounded-t-md transition-all duration-500 ease-in-out group-hover:bg-primary" style={{height: "88%"}}></div>
-      </div>
-      <span className="font-label-sm text-on-surface-variant">Mar</span>
-      </div>
-      <div className="flex flex-col items-center flex-1 gap-2 group">
-      <div className="w-full bg-primary-container/20 rounded-t-md relative h-full flex items-end">
-      <div className="w-full bg-primary-container rounded-t-md transition-all duration-500 ease-in-out group-hover:bg-primary" style={{height: "95%"}}></div>
-      </div>
-      <span className="font-label-sm text-on-surface-variant">Apr</span>
-      </div>
-      <div className="flex flex-col items-center flex-1 gap-2 group">
-      <div className="w-full bg-primary-container/20 rounded-t-md relative h-full flex items-end">
-      <div className="w-full bg-primary-container rounded-t-md transition-all duration-500 ease-in-out group-hover:bg-primary" style={{height: "92%"}}></div>
-      </div>
-      <span className="font-label-sm text-on-surface-variant">Mei</span>
-      </div>
-      <div className="flex flex-col items-center flex-1 gap-2 group">
-      <div className="w-full bg-primary-container/20 rounded-t-md relative h-full flex items-end">
-      <div className="w-full bg-primary-container rounded-t-md transition-all duration-500 ease-in-out group-hover:bg-primary" style={{height: "98%"}}></div>
-      </div>
-      <span className="font-label-sm text-on-surface-variant text-primary font-bold">Jun</span>
-      </div>
-      </div>
-      </div>
-      {/* Reviews Table */}
-      <div className="glass-card rounded-xl bg-surface overflow-hidden">
-      <div className="p-6 border-b border-outline-variant">
-      <h3 className="font-h3 text-[20px] text-on-surface">Ulasan &amp; Saran Terbaru</h3>
-      </div>
-      <div className="overflow-x-auto">
-      <table className="w-full text-left border-collapse">
-      <thead>
-      <tr className="bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm">
-      <th className="px-6 py-4 font-medium">Tanggal</th>
-      <th className="px-6 py-4 font-medium">Pengunjung</th>
-      <th className="px-6 py-4 font-medium">Rating</th>
-      <th className="px-6 py-4 font-medium">Saran / Komentar</th>
-      </tr>
-      </thead>
-      <tbody className="font-body-sm text-body-sm text-on-surface divide-y divide-outline-variant/30">
-      <tr className="hover:bg-surface-container-lowest transition-colors">
-      <td className="px-6 py-4 whitespace-nowrap text-on-surface-variant">12 Jun 2024</td>
-      <td className="px-6 py-4 font-medium">Ahmad R.</td>
-      <td className="px-6 py-4">
-      <div className="flex text-primary-container">
-      <span className="material-symbols-outlined text-[16px]" data-weight="fill" style={{fontVariationSettings: "'FILL' 1"}}>star</span>
-      <span className="material-symbols-outlined text-[16px]" data-weight="fill" style={{fontVariationSettings: "'FILL' 1"}}>star</span>
-      <span className="material-symbols-outlined text-[16px]" data-weight="fill" style={{fontVariationSettings: "'FILL' 1"}}>star</span>
-      <span className="material-symbols-outlined text-[16px]" data-weight="fill" style={{fontVariationSettings: "'FILL' 1"}}>star</span>
-      <span className="material-symbols-outlined text-[16px]" data-weight="fill" style={{fontVariationSettings: "'FILL' 1"}}>star</span>
-      </div>
-      </td>
-      <td className="px-6 py-4 max-w-[300px] truncate text-on-surface-variant">Penjelasan sangat detail dan berwawasan luas tentang sejarah Istana Cipanas. Sangat ramah.</td>
-      </tr>
-      <tr className="hover:bg-surface-container-lowest transition-colors">
-      <td className="px-6 py-4 whitespace-nowrap text-on-surface-variant">10 Jun 2024</td>
-      <td className="px-6 py-4 font-medium">Siti Aminah</td>
-      <td className="px-6 py-4">
-      <div className="flex text-primary-container">
-      <span className="material-symbols-outlined text-[16px]" data-weight="fill" style={{fontVariationSettings: "'FILL' 1"}}>star</span>
-      <span className="material-symbols-outlined text-[16px]" data-weight="fill" style={{fontVariationSettings: "'FILL' 1"}}>star</span>
-      <span className="material-symbols-outlined text-[16px]" data-weight="fill" style={{fontVariationSettings: "'FILL' 1"}}>star</span>
-      <span className="material-symbols-outlined text-[16px]" data-weight="fill" style={{fontVariationSettings: "'FILL' 1"}}>star</span>
-      <span className="material-symbols-outlined text-[16px] text-outline-variant">star</span>
-      </div>
-      </td>
-      <td className="px-6 py-4 max-w-[300px] truncate text-on-surface-variant">Tur berjalan lancar, namun suara agak kurang terdengar saat di area luar yang ramai.</td>
-      </tr>
-      <tr className="hover:bg-surface-container-lowest transition-colors">
-      <td className="px-6 py-4 whitespace-nowrap text-on-surface-variant">08 Jun 2024</td>
-      <td className="px-6 py-4 font-medium">Keluarga Wijaya</td>
-      <td className="px-6 py-4">
-      <div className="flex text-primary-container">
-      <span className="material-symbols-outlined text-[16px]" data-weight="fill" style={{fontVariationSettings: "'FILL' 1"}}>star</span>
-      <span className="material-symbols-outlined text-[16px]" data-weight="fill" style={{fontVariationSettings: "'FILL' 1"}}>star</span>
-      <span className="material-symbols-outlined text-[16px]" data-weight="fill" style={{fontVariationSettings: "'FILL' 1"}}>star</span>
-      <span className="material-symbols-outlined text-[16px]" data-weight="fill" style={{fontVariationSettings: "'FILL' 1"}}>star</span>
-      <span className="material-symbols-outlined text-[16px]" data-weight="fill" style={{fontVariationSettings: "'FILL' 1"}}>star</span>
-      </div>
-      </td>
-      <td className="px-6 py-4 max-w-[300px] truncate text-on-surface-variant">Luar biasa! Anak-anak sangat menikmati cerita sejarah yang dibawakan dengan menarik.</td>
-      </tr>
-      <tr className="hover:bg-surface-container-lowest transition-colors">
-      <td className="px-6 py-4 whitespace-nowrap text-on-surface-variant">05 Jun 2024</td>
-      <td className="px-6 py-4 font-medium">Budi P.</td>
-      <td className="px-6 py-4">
-      <div className="flex text-primary-container">
-      <span className="material-symbols-outlined text-[16px]" data-weight="fill" style={{fontVariationSettings: "'FILL' 1"}}>star</span>
-      <span className="material-symbols-outlined text-[16px]" data-weight="fill" style={{fontVariationSettings: "'FILL' 1"}}>star</span>
-      <span className="material-symbols-outlined text-[16px]" data-weight="fill" style={{fontVariationSettings: "'FILL' 1"}}>star</span>
-      <span className="material-symbols-outlined text-[16px]" data-weight="fill" style={{fontVariationSettings: "'FILL' 1"}}>star</span>
-      <span className="material-symbols-outlined text-[16px]" data-weight="fill" style={{fontVariationSettings: "'FILL' 1"}}>star_half</span>
-      </div>
-      </td>
-      <td className="px-6 py-4 max-w-[300px] truncate text-on-surface-variant">Sangat profesional dan tepat waktu. Pengetahuan sejarahnya sangat mengesankan.</td>
-      </tr>
-      </tbody>
-      </table>
-      </div>
-      <div className="p-4 border-t border-outline-variant flex justify-center">
-      <button className="text-primary font-label-md hover:bg-surface-container py-2 px-4 rounded transition-colors flex items-center gap-2">
-                                      Lihat Semua Ulasan <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
+
+      {/* Back */}
+      <button
+        onClick={() => navigate('/pemandu')}
+        className="flex items-center gap-1.5 text-[13px] text-[#6B7280] hover:text-[#C9A84C] transition-colors mb-5"
+      >
+        <span className="material-symbols-outlined text-[18px]">arrow_back</span>
+        Kembali ke Daftar Pemandu
       </button>
-      </div>
-      </div>
-      </div>
+
+      <div className="flex flex-col lg:flex-row gap-6">
+
+        {/* ── Left: Profile Card ── */}
+        <div className="w-full lg:w-[280px] flex-shrink-0 flex flex-col gap-5">
+
+          {/* Profile */}
+          <div className="bg-white rounded-xl border border-[#E5E7EB] shadow-sm overflow-hidden">
+            <div className="h-1 bg-[#C9A84C] w-full" />
+            <div className="p-6 flex flex-col items-center text-center">
+              <div className="relative mb-5 mt-1">
+                <img
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuCypmEHFhUOhBEqHO7aHnmwaF4VD_FamYhzd4IFmkgWPosP4vxrFjJGyblwuqtx1CjxYLl8gerAZDwN9Bj9JQcCQRQHCQrsv3aYwRpHgnoKnY0TYhaMb7q6XZQ_xg1shWDEbU8lOjauU4mNNfFVCIRIizrDj2MZ-bT1mbzngbMMwfilaqZ98WSgQyTZJVcK8yi86NQ2qYBYO1CoahNP-5fEoa84TIE2ZF-ZJM97LWgESkg0mNn5uv8kgIBdgfCNhBn44uR5tzucrG4"
+                  alt="Budi Santoso"
+                  className="w-28 h-28 rounded-full object-cover border-4 border-white shadow-md ring-2 ring-[#C9A84C]"
+                />
+                <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 bg-[#C9A84C] text-white px-2.5 py-0.5 rounded-full flex items-center gap-1 shadow-sm whitespace-nowrap">
+                  <span className="material-symbols-outlined fill text-[12px]">workspace_premium</span>
+                  <span className="text-[9px] font-bold tracking-wider uppercase">Pemandu Terbaik</span>
+                </div>
+              </div>
+
+              <h2 className="text-[20px] font-bold text-[#1A1A1A] leading-tight mt-2">Budi Santoso</h2>
+              <p className="text-[13px] text-[#6B7280] mt-1">Senior Guide · Cipanas Palace</p>
+
+              <div className="flex gap-1 mt-3">
+                {[1,2,3,4,5].map((i) => (
+                  <span key={i} className="material-symbols-outlined fill text-[#C9A84C] text-[16px]">star</span>
+                ))}
+              </div>
+              <p className="text-[13px] font-semibold text-[#C9A84C] mt-1">4.9 <span className="text-[#9CA3AF] font-normal">/ 5.0</span></p>
+
+              <span className="mt-3 inline-flex px-3 py-1 bg-[#D1FAE5] text-[#065F46] text-[11px] font-bold rounded-full uppercase tracking-wide">Aktif</span>
+            </div>
+
+            <div className="border-t border-[#E5E7EB] divide-y divide-[#F3F4F6]">
+              {[
+                { icon: 'badge',          label: 'NIP',         value: '198005122005011002' },
+                { icon: 'groups',         label: 'Total Tur',   value: '1.245' },
+                { icon: 'reviews',        label: 'Ulasan',      value: '892' },
+                { icon: 'calendar_today', label: 'Bergabung',   value: 'Oktober 2018' },
+              ].map((r) => (
+                <div key={r.label} className="flex items-center justify-between px-5 py-3">
+                  <span className="flex items-center gap-2 text-[12px] text-[#6B7280]">
+                    <span className="material-symbols-outlined text-[16px] text-[#9CA3AF]">{r.icon}</span>
+                    {r.label}
+                  </span>
+                  <span className="text-[13px] font-semibold text-[#374151]">{r.value}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Quick Actions */}
+          <div className="bg-white rounded-xl border border-[#E5E7EB] shadow-sm p-4 flex flex-col gap-2">
+            <button
+              onClick={() => {}}
+              className="w-full h-9 flex items-center gap-2 px-4 rounded-lg bg-[#C9A84C] hover:bg-[#b8973d] text-white text-[13px] font-semibold transition-colors"
+            >
+              <span className="material-symbols-outlined text-[17px]">edit</span>
+              Edit Data Pemandu
+            </button>
+            <button className="w-full h-9 flex items-center gap-2 px-4 rounded-lg border border-[#E5E7EB] text-[#374151] text-[13px] font-medium hover:bg-[#F9FAFB] transition-colors">
+              <span className="material-symbols-outlined text-[17px]">download</span>
+              Unduh Laporan
+            </button>
+          </div>
+        </div>
+
+        {/* ── Right: Content ── */}
+        <div className="flex-1 flex flex-col gap-5">
+
+          {/* Stat bar */}
+          <div className="grid grid-cols-3 gap-4">
+            {[
+              { label: 'Rating Bulan Ini', value: '4.9', icon: 'star',          color: 'text-[#C9A84C]', bg: 'bg-[#FFFBF0]' },
+              { label: 'Tur Bulan Ini',    value: '42',  icon: 'directions_walk',color: 'text-[#1D4ED8]', bg: 'bg-[#EFF6FF]' },
+              { label: 'Ulasan Baru',      value: '18',  icon: 'reviews',        color: 'text-[#065F46]', bg: 'bg-[#F0FDF4]' },
+            ].map((s) => (
+              <div key={s.label} className="bg-white rounded-xl border border-[#E5E7EB] shadow-sm p-4 flex items-center gap-3">
+                <div className={`w-10 h-10 rounded-lg ${s.bg} flex items-center justify-center flex-shrink-0`}>
+                  <span className={`material-symbols-outlined text-[20px] ${s.color}`}>{s.icon}</span>
+                </div>
+                <div>
+                  <p className="text-[11px] text-[#9CA3AF] uppercase tracking-wide">{s.label}</p>
+                  <p className={`text-[20px] font-bold leading-tight ${s.color}`}>{s.value}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Bar Chart */}
+          <div className="bg-white rounded-xl border border-[#E5E7EB] shadow-sm p-5">
+            <div className="flex items-center justify-between mb-5">
+              <div>
+                <h3 className="text-[14px] font-bold text-[#1A1A1A]">Tren Penilaian</h3>
+                <p className="text-[12px] text-[#9CA3AF] mt-0.5">6 bulan terakhir</p>
+              </div>
+              <button className="h-8 px-3 flex items-center gap-1.5 border border-[#E5E7EB] rounded-lg text-[12px] text-[#6B7280] hover:bg-[#F9FAFB] transition-colors">
+                <span className="material-symbols-outlined text-[16px]">download</span>
+                Export
+              </button>
+            </div>
+            <div className="h-48 flex items-end gap-3 px-1">
+              {MONTHS.map((m, i) => (
+                <div key={m} className="flex-1 flex flex-col items-center gap-2 group">
+                  <span className="text-[11px] text-[#C9A84C] font-semibold opacity-0 group-hover:opacity-100 transition-opacity">
+                    {BARS[i]}%
+                  </span>
+                  <div className="w-full bg-[#F3F4F6] rounded-t-md relative" style={{ height: '160px' }}>
+                    <div
+                      className="absolute bottom-0 w-full bg-[#C9A84C] group-hover:bg-[#b8973d] rounded-t-md transition-colors"
+                      style={{ height: `${BARS[i]}%` }}
+                    />
+                  </div>
+                  <span className={`text-[11px] font-medium ${i === 5 ? 'text-[#C9A84C] font-bold' : 'text-[#9CA3AF]'}`}>
+                    {m}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Reviews Table */}
+          <div className="bg-white rounded-xl border border-[#E5E7EB] shadow-sm overflow-hidden">
+            <div className="px-5 py-4 border-b border-[#E5E7EB] flex items-center justify-between">
+              <h3 className="text-[14px] font-bold text-[#1A1A1A]">Ulasan &amp; Saran Terbaru</h3>
+              <span className="text-[12px] text-[#9CA3AF]">{REVIEWS.length} ulasan</span>
+            </div>
+            <div className="overflow-x-auto">
+              <table className="w-full text-left">
+                <thead>
+                  <tr className="bg-[#F9FAFB] border-b border-[#E5E7EB]">
+                    <th className="py-3 px-5 text-[11px] font-bold text-[#6B7280] uppercase tracking-wider whitespace-nowrap">Tanggal</th>
+                    <th className="py-3 px-5 text-[11px] font-bold text-[#6B7280] uppercase tracking-wider">Pengunjung</th>
+                    <th className="py-3 px-5 text-[11px] font-bold text-[#6B7280] uppercase tracking-wider">Rating</th>
+                    <th className="py-3 px-5 text-[11px] font-bold text-[#6B7280] uppercase tracking-wider">Saran / Komentar</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#F3F4F6]">
+                  {REVIEWS.map((r) => (
+                    <tr key={r.date + r.name} className="hover:bg-[#FAFAFA] transition-colors">
+                      <td className="py-3.5 px-5 text-[13px] text-[#6B7280] whitespace-nowrap">{r.date}</td>
+                      <td className="py-3.5 px-5 text-[13px] font-medium text-[#1A1A1A]">{r.name}</td>
+                      <td className="py-3.5 px-5"><Stars score={r.score} /></td>
+                      <td className="py-3.5 px-5 text-[13px] text-[#6B7280] max-w-[280px]">
+                        <p className="line-clamp-2">{r.comment}</p>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <div className="px-5 py-3 border-t border-[#E5E7EB] flex justify-center">
+              <button className="flex items-center gap-1.5 text-[13px] text-[#C9A84C] hover:text-[#b8973d] font-semibold transition-colors">
+                Lihat Semua Ulasan
+                <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
+              </button>
+            </div>
+          </div>
+
+        </div>
       </div>
     </div>
   );

@@ -1,12 +1,71 @@
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+
+const FIELD = 'w-full h-10 px-3 border border-[#E5E7EB] rounded-lg text-[13px] text-[#374151] focus:ring-2 focus:ring-[#C9A84C]/30 focus:border-[#C9A84C] outline-none bg-white';
+const LABEL = 'block text-[12px] font-semibold text-[#374151] mb-1.5';
+
+function PemanduModal({ mode, onClose }) {
+  const isEdit = mode === 'edit';
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center">
+      <div className="absolute inset-0 bg-black/40" onClick={onClose} />
+      <div className="relative bg-white rounded-xl shadow-xl w-full max-w-[460px] mx-4 overflow-hidden">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-[#E5E7EB]">
+          <h2 className="text-[15px] font-bold text-[#1A1A1A]">{isEdit ? 'Edit Pemandu' : 'Tambah Pemandu'}</h2>
+          <button onClick={onClose} className="text-[#9CA3AF] hover:text-[#374151] p-1 transition-colors">
+            <span className="material-symbols-outlined text-[20px]">close</span>
+          </button>
+        </div>
+        <div className="px-6 py-5 flex flex-col gap-4">
+          {/* Foto profil */}
+          <div className="flex flex-col items-center gap-2">
+            <div className="w-24 h-24 rounded-full border-2 border-dashed border-[#E5E7EB] flex flex-col items-center justify-center cursor-pointer hover:border-[#C9A84C] transition-colors relative overflow-hidden bg-[#F9FAFB] group">
+              <span className="material-symbols-outlined text-[28px] text-[#9CA3AF] group-hover:text-[#C9A84C] transition-colors">photo_camera</span>
+              <span className="text-[11px] text-[#9CA3AF] mt-1">Unggah Foto</span>
+              <input accept="image/*" className="absolute inset-0 opacity-0 cursor-pointer" type="file" />
+            </div>
+            <p className="text-[11px] text-[#9CA3AF]">JPG, PNG · Maks 2MB</p>
+          </div>
+          {[
+            { label: 'Nama Lengkap', type: 'text', placeholder: 'Nama lengkap pemandu', req: true },
+            { label: 'NIP / No. Identitas', type: 'text', placeholder: 'Contoh: 198012345...', req: true },
+            { label: 'Nomor Telepon', type: 'tel', placeholder: 'Contoh: 081234567890', req: true },
+          ].map((f) => (
+            <div key={f.label}>
+              <label className={LABEL}>{f.label}{f.req && <span className="text-red-500 ml-0.5">*</span>}</label>
+              <input className={FIELD} type={f.type} placeholder={f.placeholder} />
+            </div>
+          ))}
+          <div>
+            <label className={LABEL}>Status <span className="text-red-500">*</span></label>
+            <select className={FIELD}>
+              <option value="aktif">Aktif</option>
+              <option value="cuti">Cuti</option>
+              <option value="nonaktif">Nonaktif</option>
+            </select>
+          </div>
+        </div>
+        <div className="flex justify-end gap-3 px-6 py-4 border-t border-[#E5E7EB]">
+          <button onClick={onClose} className="h-10 px-5 border border-[#E5E7EB] text-[#6B7280] text-[13px] font-semibold rounded-lg hover:bg-[#F9FAFB] transition-colors">Batal</button>
+          <button className="h-10 px-6 bg-[#C9A84C] hover:bg-[#b8973d] text-white font-semibold text-[13px] rounded-lg transition-colors shadow-sm flex items-center gap-2">
+            <span className="material-symbols-outlined text-[18px]">save</span>
+            {isEdit ? 'Simpan Perubahan' : 'Tambah Pemandu'}
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export default function Pemandu() {
   const navigate = useNavigate();
+  const [modal, setModal] = useState(null);
 
   return (
     <div className="p-6 md:p-8">
+      {modal && <PemanduModal mode={modal} onClose={() => setModal(null)} />}
       {/* Main Canvas */}
-      <main className="flex-1 p-[20px] md:p-[24px] flex flex-col gap-6 w-full max-w-[1440px] mx-auto">
+      <div className="flex flex-col gap-6">
       {/* Page Header & Actions */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
       <div>
@@ -22,7 +81,7 @@ export default function Pemandu() {
       <span className="material-symbols-outlined text-[18px]">filter_list</span>
       <span className="text-[14px] font-medium">Filter</span>
       </button>
-      <button className="h-10 px-4 rounded-lg bg-[#C9A84C] text-white flex items-center justify-center gap-2 hover:bg-[#B49542] transition-colors shadow-sm">
+      <button onClick={() => setModal('new')} className="h-10 px-4 rounded-lg bg-[#C9A84C] text-white flex items-center justify-center gap-2 hover:bg-[#B49542] transition-colors shadow-sm">
       <span className="material-symbols-outlined text-[18px]">add</span>
       <span className="text-[14px] font-medium">Tambah Pemandu</span>
       </button>
@@ -92,8 +151,8 @@ export default function Pemandu() {
       <span className="text-[#6B7280] font-label-sm ml-1 self-center text-[12px]">(124)</span>
       </div>
       <div className="w-full flex gap-2 mt-auto border-t border-[#E5E7EB] pt-4">
-      <button className="flex-1 py-1.5 rounded border border-[#C9A84C] text-[#C9A84C] text-[13px] font-medium hover:bg-[#C9A84C]/5 transition-colors">Detail</button>
-      <button className="w-8 flex items-center justify-center rounded border border-[#E5E7EB] text-[#6B7280] hover:bg-[#F3F4F6] transition-colors" title="Edit">
+      <button onClick={() => navigate('/pemandu/detail')} className="flex-1 py-1.5 rounded border border-[#C9A84C] text-[#C9A84C] text-[13px] font-medium hover:bg-[#C9A84C]/5 transition-colors">Detail</button>
+      <button onClick={() => setModal('edit')} className="w-8 flex items-center justify-center rounded border border-[#E5E7EB] text-[#6B7280] hover:bg-[#F3F4F6] transition-colors" title="Edit">
       <span className="material-symbols-outlined text-[16px]">edit</span>
       </button>
       <button className="w-8 flex items-center justify-center rounded border border-[#E5E7EB] text-[#9CA3AF] hover:text-red-600 hover:border-red-600 hover:bg-red-50 transition-colors" title="Hapus">
@@ -121,8 +180,8 @@ export default function Pemandu() {
       <span className="text-[#6B7280] font-label-sm ml-1 self-center text-[12px]">(89)</span>
       </div>
       <div className="w-full flex gap-2 mt-auto border-t border-[#E5E7EB] pt-4">
-      <button className="flex-1 py-1.5 rounded border border-[#C9A84C] text-[#C9A84C] text-[13px] font-medium hover:bg-[#C9A84C]/5 transition-colors">Detail</button>
-      <button className="w-8 flex items-center justify-center rounded border border-[#E5E7EB] text-[#6B7280] hover:bg-[#F3F4F6] transition-colors" title="Edit">
+      <button onClick={() => navigate('/pemandu/detail')} className="flex-1 py-1.5 rounded border border-[#C9A84C] text-[#C9A84C] text-[13px] font-medium hover:bg-[#C9A84C]/5 transition-colors">Detail</button>
+      <button onClick={() => setModal('edit')} className="w-8 flex items-center justify-center rounded border border-[#E5E7EB] text-[#6B7280] hover:bg-[#F3F4F6] transition-colors" title="Edit">
       <span className="material-symbols-outlined text-[16px]">edit</span>
       </button>
       <button className="w-8 flex items-center justify-center rounded border border-[#E5E7EB] text-[#9CA3AF] hover:text-red-600 hover:border-red-600 hover:bg-red-50 transition-colors" title="Hapus">
@@ -150,8 +209,8 @@ export default function Pemandu() {
       <span className="text-[#6B7280] font-label-sm ml-1 self-center text-[12px]">(42)</span>
       </div>
       <div className="w-full flex gap-2 mt-auto border-t border-[#E5E7EB] pt-4">
-      <button className="flex-1 py-1.5 rounded border border-[#C9A84C] text-[#C9A84C] text-[13px] font-medium hover:bg-[#C9A84C]/5 transition-colors">Detail</button>
-      <button className="w-8 flex items-center justify-center rounded border border-[#E5E7EB] text-[#6B7280] hover:bg-[#F3F4F6] transition-colors" title="Edit">
+      <button onClick={() => navigate('/pemandu/detail')} className="flex-1 py-1.5 rounded border border-[#C9A84C] text-[#C9A84C] text-[13px] font-medium hover:bg-[#C9A84C]/5 transition-colors">Detail</button>
+      <button onClick={() => setModal('edit')} className="w-8 flex items-center justify-center rounded border border-[#E5E7EB] text-[#6B7280] hover:bg-[#F3F4F6] transition-colors" title="Edit">
       <span className="material-symbols-outlined text-[16px]">edit</span>
       </button>
       <button className="w-8 flex items-center justify-center rounded border border-[#E5E7EB] text-[#9CA3AF] hover:text-red-600 hover:border-red-600 hover:bg-red-50 transition-colors" title="Hapus">
@@ -179,8 +238,8 @@ export default function Pemandu() {
       <span className="text-[#6B7280] font-label-sm ml-1 self-center text-[12px]">(215)</span>
       </div>
       <div className="w-full flex gap-2 mt-auto border-t border-[#E5E7EB] pt-4">
-      <button className="flex-1 py-1.5 rounded border border-[#C9A84C] text-[#C9A84C] text-[13px] font-medium hover:bg-[#C9A84C]/5 transition-colors">Detail</button>
-      <button className="w-8 flex items-center justify-center rounded border border-[#E5E7EB] text-[#6B7280] hover:bg-[#F3F4F6] transition-colors" title="Edit">
+      <button onClick={() => navigate('/pemandu/detail')} className="flex-1 py-1.5 rounded border border-[#C9A84C] text-[#C9A84C] text-[13px] font-medium hover:bg-[#C9A84C]/5 transition-colors">Detail</button>
+      <button onClick={() => setModal('edit')} className="w-8 flex items-center justify-center rounded border border-[#E5E7EB] text-[#6B7280] hover:bg-[#F3F4F6] transition-colors" title="Edit">
       <span className="material-symbols-outlined text-[16px]">edit</span>
       </button>
       <button className="w-8 flex items-center justify-center rounded border border-[#E5E7EB] text-[#9CA3AF] hover:text-red-600 hover:border-red-600 hover:bg-red-50 transition-colors" title="Hapus">
@@ -204,7 +263,7 @@ export default function Pemandu() {
       </button>
       </div>
       </div>
-      </main>
+      </div>
       {/* Footer */}
     </div>
   );

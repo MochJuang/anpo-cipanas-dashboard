@@ -11,7 +11,6 @@ const groups = [
       { label: 'Buku Tamu', icon: 'book', to: '/buku-tamu' },
       { label: 'Pemandu', icon: 'person_pin', to: '/pemandu' },
       { label: 'Penilaian', icon: 'star', to: '/penilaian' },
-      { label: 'Kuesioner', icon: 'description', to: '/kuesioner' },
       { label: 'Pertanyaan', icon: 'quiz', to: '/pertanyaan' },
     ],
   },
@@ -49,8 +48,8 @@ export default function Sidebar() {
     <div className="flex flex-col h-full">
       {/* Brand */}
       <div className="px-4 pt-6 pb-5 flex flex-col items-center border-b border-[#E5E7EB]">
-        <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#C9A84C] to-[#a8863c] flex items-center justify-center mb-3 shadow-sm">
-          <span className="material-symbols-outlined text-white text-[22px]">account_balance</span>
+        <div className="w-14 h-14 flex items-center justify-center mb-2">
+          <img src="/logo-istana.png" alt="Logo Istana" className="w-full h-full object-contain" />
         </div>
         <p className="text-[16px] font-bold text-[#1A1A1A] tracking-widest leading-none">ISTANA</p>
         <p className="text-[9px] font-semibold text-[#C9A84C] tracking-[0.22em] mt-1 text-center leading-snug uppercase">

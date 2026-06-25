@@ -115,7 +115,7 @@ export default function CadanganLog() {
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="bg-[#F9FAFB] border-b border-gray-200 text-[#6B7280] text-[11px] font-bold uppercase tracking-wider">
+              <tr className="bg-[#F9FAFB] border-b border-[#E5E7EB] text-[#6B7280] text-[11px] font-bold uppercase tracking-wider">
                 <th className="py-3 px-5 w-[110px]">WAKTU</th>
                 <th className="py-3 px-5">PENGGUNA</th>
                 <th className="py-3 px-5 w-[90px]">AKSI</th>
@@ -123,7 +123,7 @@ export default function CadanganLog() {
                 <th className="py-3 px-5 w-[130px]">IP ADDRESS</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-gray-100">
+            <tbody className="divide-y divide-[#F3F4F6]">
               {LOGS.map((log, i) => (
                 <tr key={i} className="hover:bg-[#FAFAFA] transition-colors">
                   <td className="py-3 px-5 text-[13px] font-mono text-[#6B7280]">{log.time}</td>

@@ -6,13 +6,11 @@ export default function PemanduForm() {
   return (
     <div className="p-6 md:p-8">
       {/* Main Content Area */}
-      <main className="ml-[240px] pt-16 flex-1 h-full overflow-y-auto bg-background p-8">
-      <div className="max-w-[1000px] mx-auto w-full flex flex-col items-center">
       {/* Breadcrumb */}
       <nav className="w-full max-w-[520px] mb-6 flex items-center gap-2 text-on-surface-variant">
-      <a className="font-body-sm text-body-sm hover:text-primary transition-colors" href="#">Dashboard</a>
+      <button onClick={() => navigate('/dashboard')} className="font-body-sm text-body-sm hover:text-[#C9A84C] transition-colors">Dashboard</button>
       <span className="material-symbols-outlined text-[16px]">chevron_right</span>
-      <a className="font-body-sm text-body-sm hover:text-primary transition-colors" href="#">Pemandu</a>
+      <button onClick={() => navigate('/pemandu')} className="font-body-sm text-body-sm hover:text-[#C9A84C] transition-colors">Pemandu</button>
       <span className="material-symbols-outlined text-[16px]">chevron_right</span>
       <span className="font-label-md text-label-md text-on-surface">Tambah Pemandu</span>
       </nav>
@@ -20,8 +18,8 @@ export default function PemanduForm() {
       <div className="w-full max-w-[520px] bg-surface-container-lowest rounded-xl shadow-[0_4px_16px_rgba(0,0,0,0.06)] overflow-hidden">
       <div className="p-8">
       <div className="mb-8 text-center">
-      <h1 className="font-h2 text-h2 text-on-surface">Data Pemandu</h1>
-      <p className="font-body-sm text-body-sm text-on-surface-variant mt-2">Lengkapi informasi detail pemandu istana di bawah ini.</p>
+      <h1 className="text-[22px] font-bold text-[#1A1A1A] leading-tight">Data Pemandu</h1>
+      <p className="text-[13px] text-[#6B7280] mt-2">Lengkapi informasi detail pemandu istana di bawah ini.</p>
       </div>
       <form action="#" className="flex flex-col gap-6" method="POST">
       {/* Upload Area */}
@@ -56,7 +54,7 @@ export default function PemanduForm() {
       </div>
       {/* Actions */}
       <div className="flex items-center justify-end gap-4 mt-6 pt-6 border-t border-outline-variant/50">
-      <button className="px-6 py-3 rounded-DEFAULT font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-highest transition-colors" type="button">
+      <button onClick={() => navigate('/pemandu')} className="px-6 py-3 rounded-DEFAULT font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-highest transition-colors" type="button">
                                       Batal
                                   </button>
       <button className="px-6 py-3 rounded-DEFAULT font-label-md text-label-md bg-primary-container text-on-primary shadow-sm hover:bg-primary-container/90 transition-colors flex items-center gap-2" type="submit">
@@ -69,8 +67,6 @@ export default function PemanduForm() {
       </div>
       {/* Footer alignment spacing */}
       <div className="h-16"></div>
-      </div>
-      </main>
-    </div>
+                </div>
   );
 }

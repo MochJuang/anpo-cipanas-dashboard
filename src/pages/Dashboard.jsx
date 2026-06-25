@@ -50,14 +50,6 @@ export default function Dashboard() {
     { no: 5, name: 'Universitas Pakuan', group: 'Pelajar', pax: 56, guide: 'Bu Dewi', status: 'Menunggu', time: '14:30' },
   ];
 
-  const kiosks = [
-    { id: 'K-01', location: 'Pintu Utama', status: 'online' },
-    { id: 'K-02', location: 'Gedung Induk', status: 'online' },
-    { id: 'K-03', location: 'Taman Barat', status: 'online' },
-    { id: 'K-04', location: 'Museum', status: 'offline' },
-    { id: 'K-05', location: 'Paviliun Bima', status: 'online' },
-  ];
-
   const topGuides = [
     { name: 'Bu Dewi', rating: 4.9, tours: 12 },
     { name: 'Pak Hendra', rating: 4.8, tours: 10 },
@@ -179,31 +171,6 @@ export default function Dashboard() {
 
         {/* Right column — 4 cols */}
         <div className="xl:col-span-4 flex flex-col gap-6">
-
-          {/* Kiosk status */}
-          <div className="bg-white rounded-xl border border-[#E5E7EB] shadow-sm overflow-hidden">
-            <div className="px-5 py-4 border-b border-[#E5E7EB] flex items-center justify-between">
-              <h2 className="text-[14px] font-bold text-[#1A1A1A]">Status Kiosk</h2>
-              <span className="flex items-center gap-1.5 text-[11px] font-semibold text-[#10B981]">
-                <span className="w-2 h-2 rounded-full bg-[#10B981] animate-pulse"></span>
-                4 / 5 Online
-              </span>
-            </div>
-            <div className="divide-y divide-[#F3F4F6]">
-              {kiosks.map((k) => (
-                <div key={k.id} className="px-5 py-3 flex items-center justify-between">
-                  <div>
-                    <p className="text-[13px] font-semibold text-[#1A1A1A]">{k.id}</p>
-                    <p className="text-[11px] text-[#9CA3AF]">{k.location}</p>
-                  </div>
-                  <span className={`flex items-center gap-1.5 text-[11px] font-semibold ${k.status === 'online' ? 'text-[#10B981]' : 'text-[#EF4444]'}`}>
-                    <span className={`w-2 h-2 rounded-full ${k.status === 'online' ? 'bg-[#10B981]' : 'bg-[#EF4444]'}`}></span>
-                    {k.status === 'online' ? 'Online' : 'Offline'}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
 
           {/* Top guides */}
           <div className="bg-white rounded-xl border border-[#E5E7EB] shadow-sm overflow-hidden">
